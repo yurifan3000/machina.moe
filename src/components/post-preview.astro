@@ -1,0 +1,36 @@
+---
+const { post } = Astro.props;
+---
+<head>
+	<style>
+		.post-prev {
+            margin: 1em 0;
+            padding: 0.6em 0.8em;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        @media only screen and (max-width: 640px) {
+			.post-prev {
+				width: 100%;
+			}
+		}
+
+        .post-prev h2 {
+            margin: 0 0 -0.2em;
+        }
+
+        .post-prev p {
+            margin: 0.6em 0;
+        }
+	</style>
+</head>
+<body>
+    <div class="post-prev">
+        <h2>{post.frontmatter.title}</h2>
+        <p>{post.frontmatter.date}</p>
+        <p>{post.frontmatter.description}</p>
+        <p style="text-align: right; margin: 0"><a href={post.url}>Read More ↪</a></p>
+    </div>
+</body>

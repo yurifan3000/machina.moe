@@ -1,0 +1,39 @@
+<head>
+	<script>
+		const root = document.documentElement;
+		const themeSelect = document.getElementById('theme-select');
+
+		// Set dropdown to match current root theme on load
+		if (root.dataset.theme) {
+			themeSelect.value = root.dataset.theme;
+		}
+
+		// Update root.dataset.theme when dropdown changes
+		themeSelect.addEventListener('change', (e) => {
+		const selectedTheme = e.target.value;
+      	root.dataset.theme = selectedTheme;
+      	localStorage.setItem('theme', selectedTheme);
+		});
+</script>
+</head>
+<div id="sidebar">
+	<nav>
+		<h2 style="margin-top: 0">Navigation</h2>
+		<a href="/index.html"><button style="margin-top: 0.3em"><p>home</p></button></a>
+		<a href="/about.html"><button><p>about</p></button></a>
+		<a href="/blog/1.html"><button style="margin-bottom: 0"><p>blog</p></button></a>
+		<div class="divider"></div>  
+		<h2>Theme</h2>
+		<select name="theme-select" id="theme-select">
+			<option value="system">System</option>
+			<option value="dark">Dark</option>
+			<option value="light">Light</option>
+		</select>
+	</nav>
+	<aside aria-label="Last Update">
+		<div class="divider"></div>  
+		<h2>Last Update</h2>
+		<p><span>Nov. 27 2026:</span> released new index, info, and blog pages</p>
+	</aside>
+	<footer><p style="font-size: 0.9em; opacity: 25%; text-align: center; margin: 0.5em 0">© 2026</p></footer> 
+</div>

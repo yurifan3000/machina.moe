@@ -1,0 +1,180 @@
+
+:root {
+    color-scheme: light-dark;
+    font-family: Monospace;
+
+    --text-color: light-dark(#13100f, white);
+    --bg-color: light-dark(#f5e8e4, #13100f);
+    --border-color: light-dark(#13100f, white);
+    --select-color: light-dark(#fff7f4, #3f3636);
+    --select-border-color: light-dark(#d2bbb3, #291e1e);
+    --invert: 92%;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --invert: 0;
+    }
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --invert: 0;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+    --invert: 92%;
+}
+
+:root, select, button {
+    color: var(--text-color);
+}
+
+body {
+    height: 100%;
+    background-color: var(--bg-color);
+}
+
+img {
+    pointer-events: none;
+}
+
+#rei {
+    position: absolute;
+    left: 1.25%;
+    top: 50%;
+    transform: translate(0, -50%);
+    max-height: 95%;
+}
+
+@media (max-width: 64em) {
+    #rei {
+        display: none;
+    }
+}
+
+#container {
+    min-width: 40em;
+	max-width: 60em;
+    height: inherit;
+
+    background-color: inherit;
+    padding: 0 1em;
+    box-sizing: border-box; 
+
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+}
+
+@media (max-width: 64em) {
+    #container {
+        width: 100%;
+    }
+}
+
+.divider {
+    border-bottom: 1px solid var(--border-color);
+    margin: 1em 0 0.5em;
+}
+
+button {
+    width: 100%;
+    margin: 0.3em 0 0.6em 0; 
+    padding: 0.5em;
+    text-align: left;
+    background-color: transparent;
+    border: 1px solid white; 
+    border-radius: 4px; 
+}
+
+button, td {
+    border: 1px solid var(--border-color);
+}
+
+button:hover, select {
+    background-color: var(--select-color);
+}
+
+body, select {
+    width: 100%;
+}
+
+select {
+    margin: 0.25em 0 0; 
+    border: 2px solid var(--select-border-color);
+}
+
+h1 {
+    font: 4em Monospace;
+}
+
+#sidebar {
+    flex-basis: 25%;
+}
+
+main {
+    flex-basis: calc(75% - 1.2em);
+    margin-top: 0.5em;
+}
+
+#rei-diagram {
+    filter: invert(var(--invert));
+}
+
+@media (max-width: 40em) {
+    #sidebar, main {
+        flex-basis: 100%;
+    }
+
+    footer {
+        display: none;
+    }
+}
+
+body, h1, h2, h3, p, span {
+    margin: 0;
+}
+
+h1, span, .blog-title, a, a:visited {
+    color: #ff6000;
+}
+
+h2 {
+    margin: 0.25em 0;
+    text-decoration: underline;
+}
+
+.blog-title {
+    font-size: 2.2rem;
+    margin: 0.25em 0 -0.2em;
+    text-decoration: none;
+}
+
+main p {
+    margin: 0.75em 0;
+    line-height: 1.2em;
+}
+
+p, a, li, td {
+	font: 1.2rem Monospace;
+}
+
+li {
+    list-style-position: inside;
+}
+
+table {
+    width: 100%;
+}
+
+td {
+    width: 50%;
+    padding: 0.6em;
+}
+
+span {
+    font-weight: bold;
+}

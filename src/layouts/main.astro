@@ -1,0 +1,24 @@
+---
+import '/src/styles/style.css';
+import Sidebar from '/src/components/sidebar.astro';
+---
+<html lang="en">
+	<head>
+		<title>machina.moe</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+	</head>
+	<body>
+		<img id="rei" src="/public/rei v5.png">
+		<div id="container">
+			<h1>machina.moe</h1>
+			<div class="divider" style="margin: 0.25em 0;"></div>
+			<div style="display: flex; flex-wrap: wrap; gap: 1.2em">
+				<Sidebar />
+				<main>
+					<slot />
+				</main>
+			</div>
+		</div>
+	</body>
+</html>

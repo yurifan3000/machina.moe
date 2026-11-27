@@ -1,0 +1,23 @@
+---
+import '/src/styles/style.css';
+
+const { frontmatter } = Astro.props;
+---
+<html lang="en">
+	<head>
+		<title>machina.moe</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+	</head>
+  <body>
+    <div id="container">
+        <main>
+          <h2 class="blog-title">{frontmatter.title}</h2>
+          <p style="margin: 0.5em 0;"><a href="" onclick="history.back()">Back</a> • {frontmatter.date}</p>
+          <div style="border-bottom: 1px solid white; margin: 1em 0"></div>
+          <slot />
+        </main>
+        <footer><p style="margin: 0; opacity: 25%; text-align: center;">© 2026</p></footer>
+    </div>
+  </body>
+</html>
