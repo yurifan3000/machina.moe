@@ -1,10 +1,18 @@
 ---
 import Main from '/src/layouts/main.astro'
 import PostPreview from '/src/components/post-preview.astro';
+import type { MarkdownInstance } from 'astro';
+interface Frontmatter {
+  title: string;
+  date: string;
+}
 
 export const getStaticPaths = ({ paginate }) => {
-	const allPosts = Object.values(import.meta.glob("./*.md", {eager: true}));
-	return paginate(allPosts, { pageSize: 5 });
+	const allPosts = Object.values(import.meta.glob <MarkdownInstance<Frontmatter>>("./*.md", {eager: true}));
+	const sortedByDate = allPosts.sort((a, b) => {
+  		return new Date(b.frontmatter.date).valueOf() - new Date(a.frontmatter.date).valueOf()}
+	);
+	return paginate(sortedByDate, { pageSize: 5 });
 } 
 
 const { page } = Astro.props;
