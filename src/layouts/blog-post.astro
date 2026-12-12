@@ -8,19 +8,13 @@ const { frontmatter } = Astro.props;
 		<title>machina.moe</title>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-	
-  <script is:inline>
-      const applyTheme = () => {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-          document.documentElement.dataset.theme = savedTheme;
-        }
-      };
-
-      applyTheme();
-
-      document.addEventListener('astro:after-swap', applyTheme);
-    </script>
+  
+    <script>
+		    const savedTheme = localStorage.getItem('theme');
+				if (savedTheme) {
+				  document.documentElement.dataset.theme = savedTheme;
+    		}
+		</script>
   </head>
   <body>
     <div id="container">
@@ -37,5 +31,22 @@ const { frontmatter } = Astro.props;
         </main>
         <footer><p style="margin: 0; opacity: 25%; text-align: center;">© 2026</p></footer>
     </div>
+
+    <script>
+			const root = document.documentElement;
+				const themeSelect = document.getElementById('theme-select');
+
+				if (root.dataset.theme && themeSelect) {
+					themeSelect.value = root.dataset.theme;
+				}
+
+				if (themeSelect) {
+					themeSelect.addEventListener('change', (e) => {
+					const selectedTheme = e.target.value;
+					root.dataset.theme = selectedTheme;
+					localStorage.setItem('theme', selectedTheme);
+					});
+				}
+		</script>
   </body>
 </html>

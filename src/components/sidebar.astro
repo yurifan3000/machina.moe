@@ -1,24 +1,4 @@
 <head>
-	<script>
-	function initThemeSelect() {
-		const root = document.documentElement;
-		const themeSelect = document.getElementById('theme-select') as HTMLSelectElement | null;
-
-		if (!themeSelect) return;
-
-		if (root.dataset.theme) {
-		themeSelect.value = root.dataset.theme;
-		}
-
-		themeSelect.addEventListener('change', (e) => {
-		const selectedTheme = (e.target as HTMLSelectElement).value;
-		root.dataset.theme = selectedTheme;
-		localStorage.setItem('theme', selectedTheme);
-		});
-	}
-
-	document.addEventListener('astro:page-load', initThemeSelect);
-	</script>
 </head>
 <div id="sidebar">
 	<nav>
